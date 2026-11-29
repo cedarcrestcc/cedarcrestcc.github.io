@@ -66,22 +66,31 @@
       opacity: 0.9;
     }
 
-    .refresh-btn {
-      background-color: rgba(255, 255, 255, 0.2);
+    .header-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .btn {
       color: white;
       border: 1px solid rgba(255, 255, 255, 0.4);
-      padding: 0.65rem 1.25rem;
+      padding: 0.65rem 1.15rem;
       border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      backdrop-filter: blur(4px);
       transition: all 0.2s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
       flex-shrink: 0;
+    }
+
+    .refresh-btn {
+      background-color: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
     }
 
     .refresh-btn:hover {
@@ -93,14 +102,24 @@
       cursor: not-allowed;
     }
 
-    .refresh-icon {
+    .print-all-btn {
+      background-color: #ffffff;
+      color: var(--primary);
+      border-color: #ffffff;
+    }
+
+    .print-all-btn:hover {
+      background-color: var(--primary-light);
+    }
+
+    .btn-icon {
       width: 16px;
       height: 16px;
       flex-shrink: 0;
     }
 
     /* Spin animation when loading */
-    .refresh-btn.loading .refresh-icon {
+    .refresh-btn.loading .btn-icon {
       animation: spin 1s linear infinite;
     }
 
@@ -122,15 +141,15 @@
         font-size: 1.4rem;
       }
 
-      .refresh-btn {
+      .btn {
         padding: 0.6rem;
       }
 
-      .refresh-text {
+      .btn-text {
         display: none;
       }
 
-      .refresh-icon {
+      .btn-icon {
         width: 20px;
         height: 20px;
       }
@@ -148,14 +167,28 @@
       line-height: 1.5;
     }
 
-    /* Event Metrics Section (SVG Gauges) */
+    /* Section Headings */
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+
     .section-title {
       font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 1rem;
       color: var(--text);
+      margin-bottom: 1rem;
     }
 
+    .section-header-row .section-title {
+      margin-bottom: 0;
+    }
+
+    /* Event Metrics Section (SVG Gauges) */
     .event-metrics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -225,6 +258,201 @@
       font-size: 1rem;
       color: var(--text);
     }
+
+    /* Printable Check-in Sheets */
+    .checkin-sheets {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .checkin-sheet {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+    }
+
+    .checkin-sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .checkin-sheet-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .checkin-sheet-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .print-single-btn {
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .print-single-btn:hover {
+      background-color: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .attendance-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .attendance-table th {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      background-color: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .attendance-table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .attendance-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-check {
+      width: 56px;
+      text-align: center !important;
+    }
+
+    .col-num {
+      width: 48px;
+      color: var(--text-muted);
+    }
+
+    .checkin-checkbox {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: var(--primary);
+      vertical-align: middle;
+    }
+
+    .registrant-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+
+      .dashboard {
+        max-width: 100% !important;
+      }
+
+      .dashboard-header,
+      .error-banner,
+      .no-print,
+      .print-single-btn {
+        display: none !important;
+      }
+
+      .checkin-sheets {
+        display: block !important;
+        gap: 0 !important;
+      }
+
+      .checkin-sheet {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .checkin-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      /* When printing a single event sheet, hide other sheets */
+      body.printing-single-sheet .checkin-sheet:not(.print-target) {
+        display: none !important;
+      }
+
+      .checkin-sheet-header {
+        border-bottom: 2px solid #000000 !important;
+        padding-bottom: 0.6rem !important;
+        margin-bottom: 0.85rem !important;
+      }
+
+      .checkin-sheet-title {
+        font-size: 1.35rem !important;
+        color: #000000 !important;
+      }
+
+      .attendance-table th {
+        background-color: #f1f5f9 !important;
+        color: #000000 !important;
+        border: 1px solid #94a3b8 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .attendance-table td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 0.55rem 0.75rem !important;
+      }
+
+      .attendance-table tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .checkin-checkbox {
+        width: 18px;
+        height: 18px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -234,24 +462,42 @@
     <div class="dashboard-header">
       <div>
         <h2>Registrations Dashboard</h2>
-        <p>Live registration capacity tracking for internal recollections</p>
+        <p>Live registration capacity tracking &amp; printable check-in sheets</p>
       </div>
-      <button class="refresh-btn" id="refreshBtn" onclick="loadDashboardData()" aria-label="Refresh dashboard data" title="Refresh">
-        <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-          <path d="M3 3v5h5"/>
-          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
-          <path d="M16 16h5v5"/>
-        </svg>
-        <span class="refresh-text" id="refreshText">Refresh</span>
-      </button>
+      <div class="header-actions">
+        <button class="btn print-all-btn" onclick="printAllSheets()" title="Print check-in sheets for all events">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span class="btn-text">Print All Sheets</span>
+        </button>
+        <button class="btn refresh-btn" id="refreshBtn" onclick="loadDashboardData()" aria-label="Refresh dashboard data" title="Refresh">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+          <span class="btn-text" id="refreshText">Refresh</span>
+        </button>
+      </div>
     </div>
 
     <div id="errorBanner" class="error-banner"></div>
 
     <!-- Event Specific Gauge Tracking -->
-    <div class="section-title">Capacity by Event</div>
-    <div class="event-metrics-grid" id="eventMetricsContainer"></div>
+    <div class="no-print">
+      <div class="section-title">Capacity by Event</div>
+      <div class="event-metrics-grid" id="eventMetricsContainer"></div>
+    </div>
+
+    <!-- Printable Check-In Sheets by Event -->
+    <div class="section-header-row no-print">
+      <div class="section-title">Printable Check-In Sheets</div>
+    </div>
+    <div class="checkin-sheets" id="checkinSheetsContainer"></div>
   </div>
 
   <script>
@@ -264,6 +510,16 @@
     };
 
     let currentCounts = {};
+    let currentRegistrants = [];
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     async function loadDashboardData() {
       const refreshBtn = document.getElementById('refreshBtn');
@@ -296,10 +552,11 @@
         }
 
         currentCounts = data.counts || {};
+        currentRegistrants = Array.isArray(data.registrants) ? data.registrants : [];
 
         // Fallback: calculate counts from registrants array if counts object is empty
-        if (Object.keys(currentCounts).length === 0 && Array.isArray(data.registrants)) {
-          data.registrants.forEach(item => {
+        if (Object.keys(currentCounts).length === 0 && currentRegistrants.length > 0) {
+          currentRegistrants.forEach(item => {
             const evtId = item.eventId || item.event_id || '';
             if (evtId) {
               currentCounts[evtId] = (currentCounts[evtId] || 0) + 1;
@@ -310,7 +567,7 @@
       } catch (err) {
         console.error('Failed to load dashboard data:', err);
         errorBanner.innerHTML = `
-          <strong>Unable to connect to live data source:</strong> ${err.message}<br>
+          <strong>Unable to connect to live data source:</strong> ${escapeHtml(err.message)}<br>
           <small>Verify that in Google Apps Script you clicked <strong>Deploy &gt; Manage deployments &gt; Edit &gt; New version</strong> and set <strong>Who has access</strong> to <strong>Anyone</strong>.</small>
         `;
         errorBanner.style.display = 'block';
@@ -321,6 +578,7 @@
       }
 
       renderEventMetrics();
+      renderCheckinSheets();
     }
 
     function renderEventMetrics() {
@@ -344,7 +602,7 @@
         const card = document.createElement('div');
         card.className = 'event-metric-card';
         card.innerHTML = `
-          <div class="event-card-title">${evt.title}</div>
+          <div class="event-card-title">${escapeHtml(evt.title)}</div>
           <div class="gauge-wrapper">
             <svg class="gauge-svg" viewBox="0 0 180 100">
               <path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round" />
@@ -367,6 +625,108 @@
         container.appendChild(card);
       });
     }
+
+    function getRegistrantsForEvent(eventId, eventTitle) {
+      return currentRegistrants
+        .filter(item => {
+          const itemEventId = item.eventId || item.event_id || '';
+          const itemEventTitle = item.eventTitle || item.event_title || '';
+          return itemEventId === eventId || (eventTitle && itemEventTitle === eventTitle);
+        })
+        .map(item => ({
+          name: (item.name || item.fullName || item.full_name || 'Unnamed Registrant').trim(),
+          email: (item.email || '').trim()
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+    }
+
+    function renderCheckinSheets() {
+      const container = document.getElementById('checkinSheetsContainer');
+      container.innerHTML = '';
+
+      Object.keys(eventDefinitions).forEach(id => {
+        const evt = eventDefinitions[id];
+        const registrants = getRegistrantsForEvent(id, evt.title);
+
+        const sheet = document.createElement('section');
+        sheet.className = 'checkin-sheet';
+        sheet.id = `sheet-${id}`;
+
+        let tableBodyHtml = '';
+        if (registrants.length === 0) {
+          tableBodyHtml = `
+            <tr>
+              <td colspan="3" class="empty-state">No registrants listed for this event yet.</td>
+            </tr>
+          `;
+        } else {
+          tableBodyHtml = registrants.map((reg, index) => `
+            <tr>
+              <td class="col-check">
+                <input type="checkbox" class="checkin-checkbox" aria-label="Check in ${escapeHtml(reg.name)}">
+              </td>
+              <td class="col-num">${index + 1}</td>
+              <td class="registrant-name">${escapeHtml(reg.name)}</td>
+            </tr>
+          `).join('');
+        }
+
+        sheet.innerHTML = `
+          <div class="checkin-sheet-header">
+            <div>
+              <h3 class="checkin-sheet-title">${escapeHtml(evt.title)}</h3>
+              <div class="checkin-sheet-meta">Attendance Check-In Sheet &bull; ${registrants.length} Registered</div>
+            </div>
+            <button type="button" class="print-single-btn" onclick="printSingleSheet('sheet-${id}')" title="Print check-in sheet for ${escapeHtml(evt.title)}">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              <span>Print</span>
+            </button>
+          </div>
+          <table class="attendance-table">
+            <thead>
+              <tr>
+                <th class="col-check">Arrived</th>
+                <th class="col-num">#</th>
+                <th>Registrant Name</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tableBodyHtml}
+            </tbody>
+          </table>
+        `;
+
+        container.appendChild(sheet);
+      });
+    }
+
+    function clearPrintTarget() {
+      document.body.classList.remove('printing-single-sheet');
+      document.querySelectorAll('.checkin-sheet.print-target').forEach(el => {
+        el.classList.remove('print-target');
+      });
+    }
+
+    function printAllSheets() {
+      clearPrintTarget();
+      window.print();
+    }
+
+    function printSingleSheet(sheetId) {
+      clearPrintTarget();
+      const target = document.getElementById(sheetId);
+      if (target) {
+        target.classList.add('print-target');
+        document.body.classList.add('printing-single-sheet');
+      }
+      window.print();
+    }
+
+    window.addEventListener('afterprint', clearPrintTarget);
 
     loadDashboardData();
   </script>
